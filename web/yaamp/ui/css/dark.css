@@ -1,0 +1,115 @@
+body
+{
+	background-color: #1a1a1a;
+	color: #ccc;
+}
+
+a, a:visited
+{
+	color: #6db9ff;
+}
+
+a:hover
+{
+	color: #a3d1ff;
+}
+
+.page .tabmenu-out
+{
+	background-image: url(/images/base/top_header_dark.png);
+	-webkit-box-shadow: 0 2px 3px rgba(0, 0, 0, .75);
+	box-shadow: 0 2px 3px rgba(0, 0, 0, .75);
+}
+
+.page .tabmenu-inner a
+{
+	color: #ccc;
+}
+
+.page .tabmenu-inner .selected
+{
+	color: #fff;
+	border: 1px solid #383838;
+	background-image: url(/images/base/top_header_selected_dark.png);
+}
+
+.main-left-box
+{
+	border: 1px solid #333;
+}
+
+.main-left-title
+{
+	background-color: #2c2c2c;
+	color: #ccc;
+}
+
+.main-text-input
+{
+	background-color: #222;
+	border: 1px solid #444;
+	color: #ccc;
+}
+
+.main-submit-button
+{
+	background-color: #222;
+	border: 1px solid #444;
+	color: #ccc;
+}
+
+.page .footer
+{
+	background-color: #222;
+	color: #aaa;
+}
+
+hr
+{
+    border-top: 1px solid #333;
+}
+
+/* tables */
+table.dataGrid, table.dataGrid2 {
+	color: #ccc;
+}
+
+table.dataGrid th, table.dataGrid2 th {
+	background-color: #2c2c2c;
+	border-bottom: 1px solid #333;
+}
+
+table.dataGrid tbody, table.dataGrid2 tbody {
+	border: 1px solid #333;
+}
+
+table.dataGrid td, table.dataGrid2 td {
+	border-bottom: 1px solid #333;
+}
+
+table.dataGrid th.tablesorter-headerAsc,
+table.dataGrid th.tablesorter-headerDesc,
+table.dataGrid2 th.tablesorter-headerAsc,
+table.dataGrid2 th.tablesorter-headerDesc {
+	color: #6db9ff;
+}
+
+table.reportgrid1 {
+	background: #1a1a1a;
+}
+
+table.reportgrid1 th {
+	background: #2c2c2c;
+}
+
+table.reportgrid1 tr.odd {
+	background: #222;
+}
+
+.ssrow:hover {
+	background-color: #333;
+}
+
+.ssselected {
+	background-color: #444;
+}

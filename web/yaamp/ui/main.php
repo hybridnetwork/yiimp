@@ -25,7 +25,17 @@ $pageTitle = empty($this->pageTitle) ? YAAMP_SITE_NAME : YAAMP_SITE_NAME." - ".$
 echo '<title>'.$pageTitle.'</title>';
 
 echo CHtml::cssFile("/extensions/jquery/themes/ui-lightness/jquery-ui.css");
-echo CHtml::cssFile('/yaamp/ui/css/main.css');
+$theme = isset($_COOKIE['theme']) ? $_COOKIE['theme'] : 'main';
+if (isset($_GET['theme'])) {
+	$theme = $_GET['theme'];
+	setcookie('theme', $theme, time() + (86400 * 30), "/"); // 30 days
+}
+
+if ($theme == 'dark') {
+	echo CHtml::cssFile('/yaamp/ui/css/dark.css');
+} else {
+	echo CHtml::cssFile('/yaamp/ui/css/main.css');
+}
 echo CHtml::cssFile('/yaamp/ui/css/table.css');
 
 //echo CHtml::scriptFile('/extensions/jquery/js/jquery-1.8.3-dev.js');
@@ -124,11 +134,23 @@ function showPageHeader()
 
 	echo '<span style="float: right;">';
 
+	$theme = isset($_COOKIE['theme']) ? $_COOKIE['theme'] : 'main';
+	$params = $_GET;
+	if ($theme == 'dark') {
+		$params['theme'] = 'main';
+		$text = 'Light Mode';
+	} else {
+		$params['theme'] = 'dark';
+		$text = 'Dark Mode';
+	}
+	$url = controller()->createUrl('', $params);
+	echo '<a href="'.$url.'" style="font-size: .8em; color: #ccc;">'.$text.'</a>&nbsp;&nbsp;';
+
 	$mining = getdbosql('db_mining');
 	$nextpayment = date('H:i T', $mining->last_payout+YAAMP_PAYMENTS_FREQ);
 
 	echo '<span style="font-size: .8em;">Next Payout: '.$nextpayment.'</span>';
-
+	echo "</span>";
 	echo "</div>";
 	echo "</div>";
 }
